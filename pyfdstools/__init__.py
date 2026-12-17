@@ -17,11 +17,12 @@
 #
 # NOTE ON OPTIONAL DEPENDENCIES:
 # The core of pyfdstools only requires numpy, scipy, matplotlib and
-# pandas. Two submodules wrap third party visualization libraries which
-# are large and are therefore optional:
+# pandas. Three submodules wrap third party libraries which are large
+# and are therefore optional:
 #
-#     pyfdstools.paraview       requires pyevtk and numpy-stl
-#     pyfdstools.vtkhdf_plugin  requires vtk
+#     pyfdstools.paraview           requires pyevtk and numpy-stl
+#     pyfdstools.vtkhdf_plugin      requires vtk
+#     pyfdstools.extractVTKHDFdata  requires h5py
 #
 # These submodules are imported lazily. Importing pyfdstools succeeds
 # without them; the ImportError is only raised when one of the names
@@ -29,6 +30,7 @@
 #
 #     pip install pyfdstools[paraview]
 #     pip install pyfdstools[vtk]
+#     pip install pyfdstools[vtkhdf]
 #     pip install pyfdstools[all]
 #
 #=======================================================================
@@ -63,6 +65,7 @@ from ._version import __version__
 _OPTIONAL_MODULES = {
     'paraview': 'paraview',
     'vtkhdf_plugin': 'vtk',
+    'extractVTKHDFdata': 'vtkhdf',
 }
 
 # Cache of {public name: submodule name} populated the first time an

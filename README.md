@@ -26,13 +26,15 @@ The package can be installed through pip or source.
     python -m pip install pyfdstools
     ```
   - Optional extras. The core install needs only numpy, scipy, matplotlib
-    and pandas, which is enough to read every FDS output format. The
-    ParaView export and VTKHDF reader wrap larger libraries and are
-    installed separately:
+    and pandas, which is enough to read every Smokeview format FDS
+    writes. The ParaView export, the VTK based VTKHDF reader and the
+    h5py based VTKHDF reader wrap larger libraries and are installed
+    separately:
     ```
     python -m pip install "pyfdstools[paraview]"   # pyevtk, numpy-stl
     python -m pip install "pyfdstools[vtk]"        # vtk
-    python -m pip install "pyfdstools[all]"        # both
+    python -m pip install "pyfdstools[vtkhdf]"     # h5py
+    python -m pip install "pyfdstools[all]"        # all of the above
     ```
   - Run the example cases
     ```

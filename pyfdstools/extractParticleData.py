@@ -19,6 +19,31 @@ import numpy as np
 from collections import defaultdict
 from .utilities import zopen, zreadlines, getFileList
 
+def _mergeParticleHistory(history, other):
+    """Adds the samples of one particle history to another, in time order
+
+    Parameters
+    ----------
+    history : defaultdict
+        History of a particle tag, with the keys 'times', 'xyz', 'class'
+        and one list per particle quantity. It is updated in place
+    other : defaultdict
+        History of the same tag read from another mesh's file
+    """
+
+    keys = [key for key in history.keys() if key != 'class']
+    if sorted(keys) != sorted(key for key in other.keys() if key != 'class'):
+        raise ValueError(
+            "The particle histories being merged record different "
+            "quantities: %s and %s." % (sorted(history.keys()),
+                                        sorted(other.keys())))
+    order = np.argsort(list(history['times']) + list(other['times']),
+                       kind='stable')
+    for key in keys:
+        combined = list(history[key]) + list(other[key])
+        history[key] = [combined[i] for i in order]
+
+
 def importParticles(resultDir, chid):
     """Reads the particle output from every mesh of a case
 
@@ -48,7 +73,13 @@ def importParticles(resultDir, chid):
     for file in partFiles:
         p_data, times = importParticle(file)
         for key in list(p_data['tags'].keys()):
-            particle_data['tags'][key] = p_data['tags'][key]
+            if particle_data['tags'][key] is False:
+                particle_data['tags'][key] = p_data['tags'][key]
+            else:
+                # The particle moved between meshes, so each mesh file
+                # holds part of its history.
+                _mergeParticleHistory(particle_data['tags'][key],
+                                      p_data['tags'][key])
         allTimes.append(times)
         classes = list(p_data['classes'].keys())
         classes.remove('times')

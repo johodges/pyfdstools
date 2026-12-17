@@ -66,7 +66,7 @@ jobs:
         run: python -m pytest tests -m "not slow" -v --durations=10
 
   # The core package must import with only numpy, scipy, matplotlib and
-  # pandas installed. A stray unconditional import of vtk, pyevtk or
+  # pandas installed. A stray unconditional import of vtk, pyevtk, h5py or
   # OpenCV in a submodule would break every user who installed only the
   # core requirements, and the full matrix above would not catch it
   # because those extras are absent there too only by accident.
@@ -92,7 +92,7 @@ jobs:
           import importlib.util
           import sys
 
-          forbidden = ['vtk', 'evtk', 'pyevtk', 'stl', 'cv2']
+          forbidden = ['vtk', 'evtk', 'pyevtk', 'stl', 'cv2', 'h5py']
           present = [name for name in forbidden
                      if importlib.util.find_spec(name) is not None]
           if present:

@@ -52,7 +52,8 @@ setup(
         'vtk': vtk_requires,
         'vtkhdf': vtkhdf_requires,
         'all': paraview_requires + vtk_requires + vtkhdf_requires,
-        'test': ['pytest>=7.0'],
+        # h5py is small, and without it the VTKHDF reader tests are skipped
+        'test': ['pytest>=7.0'] + vtkhdf_requires,
     },
 
     classifiers=[

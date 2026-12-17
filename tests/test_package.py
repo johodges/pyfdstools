@@ -14,14 +14,14 @@ def test_version_is_a_string():
 
 
 def test_core_import_needs_no_optional_dependencies(monkeypatch):
-    """Importing pyfdstools must not require vtk, pyevtk or numpy-stl.
+    """Importing pyfdstools must not require vtk, pyevtk, numpy-stl or h5py.
 
     These are large optional dependencies. Regressions here are easy to
     introduce by adding an unconditional import to a submodule, and they
     break every user who installed only the core requirements.
     """
 
-    blocked = ('vtk', 'vtkmodules', 'evtk', 'stl', 'cv2')
+    blocked = ('vtk', 'vtkmodules', 'evtk', 'stl', 'cv2', 'h5py')
 
     class Blocker:
         def find_module(self, name, path=None):

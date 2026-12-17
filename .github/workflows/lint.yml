@@ -49,12 +49,17 @@ jobs:
         run: python -m pyflakes pyfdstools tests || true
 
   syntax:
-    name: byte-compile every module
-    runs-on: ubuntu-latest
+    name: byte-compile every module (${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.9', '3.13']
+        include:
+          # setup-python builds Python 3.9 only for Ubuntu 24.04 and earlier
+          - python-version: '3.9'
+            os: ubuntu-24.04
+          - python-version: '3.13'
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 

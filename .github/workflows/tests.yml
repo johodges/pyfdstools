@@ -41,6 +41,13 @@ jobs:
             python-version: '3.11'
           - os: macos-latest
             python-version: '3.12'
+          # setup-python builds Python 3.9 only for Ubuntu 24.04 and
+          # earlier, so the oldest version runs on ubuntu-24.04 instead.
+          - os: ubuntu-latest
+            python-version: '3.9'
+        include:
+          - os: ubuntu-24.04
+            python-version: '3.9'
 
     steps:
       - uses: actions/checkout@v4
@@ -66,7 +73,7 @@ jobs:
         run: python -m pytest tests -m "not slow" -v --durations=10
 
   # The core package must import with only numpy, scipy, matplotlib and
-  # pandas installed. A stray unconditional import of vtk, pyevtk or
+  # pandas installed. A stray unconditional import of vtk, pyevtk, h5py or
   # OpenCV in a submodule would break every user who installed only the
   # core requirements, and the full matrix above would not catch it
   # because those extras are absent there too only by accident.
@@ -92,7 +99,7 @@ jobs:
           import importlib.util
           import sys
 
-          forbidden = ['vtk', 'evtk', 'pyevtk', 'stl', 'cv2']
+          forbidden = ['vtk', 'evtk', 'pyevtk', 'stl', 'cv2', 'h5py']
           present = [name for name in forbidden
                      if importlib.util.find_spec(name) is not None]
           if present:
@@ -121,15 +128,18 @@ jobs:
   # support drifting out of use.
   dependency-bounds:
     name: ${{ matrix.label }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
+          # setup-python builds Python 3.9 only for Ubuntu 24.04 and earlier
           - label: oldest supported numpy
+            os: ubuntu-24.04
             python-version: '3.9'
             pins: 'numpy==1.24.4 scipy==1.10.1 matplotlib==3.7.5 pandas==2.0.3'
           - label: latest numpy 2
+            os: ubuntu-latest
             python-version: '3.12'
             pins: 'numpy>=2 scipy matplotlib pandas'
     steps:

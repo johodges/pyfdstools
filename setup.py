@@ -13,11 +13,13 @@ else:
 with open("README.md", "rt", encoding="utf-8") as f:
     long_description = f.read()
 
-# Optional third party libraries. These back the pyfdstools.paraview and
-# pyfdstools.vtkhdf_plugin submodules, which are imported lazily so that
-# the core package installs and imports without them.
+# Optional third party libraries. These back the pyfdstools.paraview,
+# pyfdstools.vtkhdf_plugin and pyfdstools.extractVTKHDFdata submodules,
+# which are imported lazily so that the core package installs and
+# imports without them.
 paraview_requires = ['numpy-stl>=1.0', 'pyevtk>=1.0']
 vtk_requires = ['vtk>=9.0']
+vtkhdf_requires = ['h5py>=3.0']
 
 setup(
     name='pyfdstools',
@@ -48,8 +50,10 @@ setup(
     extras_require={
         'paraview': paraview_requires,
         'vtk': vtk_requires,
-        'all': paraview_requires + vtk_requires,
-        'test': ['pytest>=7.0'],
+        'vtkhdf': vtkhdf_requires,
+        'all': paraview_requires + vtk_requires + vtkhdf_requires,
+        # h5py is small, and without it the VTKHDF reader tests are skipped
+        'test': ['pytest>=7.0'] + vtkhdf_requires,
     },
 
     classifiers=[
